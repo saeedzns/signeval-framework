@@ -49,7 +49,7 @@ separately below and not treated as S3.
 | Kacorri, H. et al. (2015). *Demographic and Experiential Factors Influencing Acceptance of Sign Language Animation by Deaf Users.* ASSETS '15, pp. 147–154. doi:10.1145/2700648.2809860 | Metadata only | Cited by S1. Not read. |
 | Wasserroth, F. et al. (2025). *Evaluation of a Sign Language Avatar on Comprehensibility, User Experience & Acceptability.* IVA Adjunct '25. doi:10.1145/3742886.3756719 | Metadata only | Not read. |
 | Sakoe, H., Chiba, S. (1978). *Dynamic programming algorithm optimization for spoken word recognition.* IEEE Trans. ASSP 26(1):43–49. doi:10.1109/TASSP.1978.1163055 | Metadata only | Origin of DTW. Cited for the algorithm's identity only. |
-| Balasubramanian, S. et al. (2015). *On the analysis of movement smoothness.* J. NeuroEng. Rehabil. doi:10.1186/s12984-015-0090-9 | Metadata only | **To be read before** smoothness metrics are documented in Stage B. Not used as evidence yet. |
+| Balasubramanian, S., Melendez-Calderon, A., Roby-Brami, A., Burdet, E. (2015). *On the analysis of movement smoothness.* J. NeuroEng. Rehabil. 12:112. doi:10.1186/s12984-015-0090-9 | Full text (read in Stage B, before the metric set was frozen; partial reading: definitions, rhythmic-movement section, recommendations) | Decided whether a jerk metric is justified (see §2.3) |
 
 ## 2. Findings by theme
 
@@ -111,9 +111,14 @@ separately below and not treated as S3.
   Accessibility Act, AI Act, GDPR). It notes that sign language
   interpreting is an exception to the "low-risk" labelling of most media
   accessibility services, and concludes that AI-driven avatar interpreting
-  "could be the solution that fulfils all three EU laws". This conclusion
-  is in tension with S2's caution. I could not read the argument, so I do
-  not assess it.
+  "could be the solution that fulfils all three EU laws".
+* **S2 and S4 address different questions.** S4's abstract discusses
+  whether avatar interpreting *could* satisfy legal requirements. S2
+  concerns linguistic quality and whether avatars should *replace* human
+  interpreters. A system could in principle meet a legal framework and
+  still be unacceptable to Deaf communities as a replacement for human
+  interpreters, so the two positions are not necessarily contradictory.
+  S4's argument was not read, so it is not assessed here.
 
 ### 2.3 Technical (motion-based) evaluation
 
@@ -140,6 +145,15 @@ separately below and not treated as S3.
   this literature. That supports RQ2's concern that alignment can hide
   timing errors, which is why SignEval reports aligned and unaligned errors
   side by side.
+* **Balasubramanian et al. (full text, partial)** define the dimensionless
+  jerk (DLJ) and log dimensionless jerk (LDLJ) over a movement's start and
+  end times (t1, t2). They state that "both DLJ and LDLJ are very sensitive
+  to measurement noise and have poor reliability". They also conclude that
+  "the smoothness measures cannot be used on an entire rhythmic movement to
+  estimate smoothness". Rhythmic movements would first have to be
+  segmented into discrete components. *Consequence:* SignEval's continuous,
+  unsegmented synthetic trajectories do not meet these preconditions, so
+  jerk was **omitted** (owner rule, research_design §6).
 * **Aziz & Othman (abstract only)** found no standardised development
   framework across 47 reviewed avatar papers (1982–2022) and discuss both
   objective and subjective evaluation.
@@ -172,6 +186,8 @@ separately below and not treated as S3.
 * One of the five specified sources (S3) was inaccessible, and its identity
   is unverified. One (S4) was abstract-only. The detailed WFD/WASLI
   background document was inaccessible.
+* The S4 and DFKI sources were not pursued further, by owner decision
+  (2026-12-15).
 * Several frequently cited avatar evaluation studies (Kipp et al. 2011;
   Kacorri et al. 2015; Wasserroth et al. 2025) were verified only at the
   metadata level and **were not read**. They are listed so they can be read

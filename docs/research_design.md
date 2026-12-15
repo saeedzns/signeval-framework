@@ -1,8 +1,9 @@
 # Research Design — SignEval
 
-*Stage A draft. Prepared with AI assistance (Claude Code). Status:
-**awaiting owner answers** (see §6). Nothing in §2–§5 is approved until the
-owner records a decision in §6 and `docs/owner_contributions.md`.*
+*Stage A. Drafted with AI assistance (Claude Code); reviewed and approved by
+the owner on 2026-12-15 subject to the clarifications in §6. The frozen,
+executable version of §3 is `docs/experiment_protocol.md`, which takes
+precedence where they differ.*
 
 ## 1. Scope statement
 
@@ -75,9 +76,8 @@ or other filler coordinates.
   alignment (Sakoe & Chiba 1978), restricted to jointly observed landmarks.
 * **Temporal alignment error**: deviation of the DTW warping path from the
   diagonal, and an estimated lag compared with the injected delay.
-* **Smoothness**: a dimensionless jerk measure. It is interpreted only as a
-  property of the trajectory, **not as quality** (see literature review
-  §2.2, modulation example).
+* ~~Smoothness (dimensionless jerk)~~: **omitted** after reading
+  Balasubramanian et al. (2015). See §6.
 * **Injected delay** (a parameter we set) is reported separately from
   **measured runtime** of metric computation (wall-clock, a property of the
   software).
@@ -111,7 +111,7 @@ or other filler coordinates.
 * **Parameter dependence:** results depend on chosen scales and severities.
   These are predeclared and reported.
 
-## 5. Proposed definitions of "trustworthy" and "inclusive" evaluation (AI draft — owner to confirm or replace in §6)
+## 5. Definitions of "trustworthy" and "inclusive" evaluation (AI draft, accepted by the owner with the expansions in §6 Q3)
 
 * *Trustworthy (technical):* metrics are reproducible, their failure modes
   (missingness, alignment) are visible rather than hidden, uncertainty is
@@ -120,16 +120,104 @@ or other filler coordinates.
   Deaf communities and sign language experts. Technical metrics support
   that work and never replace it.
 
-## 6. Owner decisions (to be recorded verbatim)
+## 6. Owner decisions (recorded verbatim, 2026-12-15)
 
-The three questions below were asked of the owner on 2026-12-15. Answers
-are recorded **exactly as given**. Until then, these fields stay empty.
+The owner answered the three questions and approved Stage A "subject to
+these clarifications". The text below is copied verbatim from the owner's
+reply. Formatting is preserved as far as Markdown allows.
 
-**Q1 — Primary evaluation objective.**
-*Answer:* _pending_
+### Q1 — Primary evaluation objective
 
-**Q2 — Expected relationships between degradation and metric behaviour.**
-*Answer:* _pending_
+> My primary objective is to investigate the reliability and limitations of technical motion evaluation metrics rather than simply demonstrate that they detect artificially introduced errors.
+>
+> I am particularly interested in situations where a metric reports apparently good performance despite missing information, temporal distortion or delayed motion.
+>
+> I would prioritize:
+>
+> 1. Investigating whether temporal alignment can conceal timing errors.
+> 2. Examining whether missing landmarks can produce misleadingly low spatial errors.
+> 3. Comparing metric sensitivity across different degradation types and motion complexity levels.
+> 4. Identifying which aspects of quality cannot be assessed without human and linguistic evaluation.
+>
+> I prefer reporting complementary measurements rather than combining them into a single quality score.
 
-**Q3 — Interpretation of trustworthy and inclusive evaluation.**
-*Answer:* _pending_
+### Q2 — Expected relationships (stated before any results existed)
+
+> Before observing the experimental results, my expectations are:
+>
+> Spatial noise: Increasing noise should generally increase both unaligned and DTW-aligned spatial errors, although alignment may partially compensate for some distortions.
+>
+> Playback delay: Increasing delay should generally increase unaligned error for non-static trajectories. DTW may substantially reduce the measured spatial discrepancy by aligning similar movements occurring at different times. Explicit timing measurements should therefore remain necessary.
+>
+> Temporal jitter: Increasing jitter should generally increase unaligned error and temporal irregularity. However, the response of DTW and jerk-based measurements may depend on the interpolation method, motion complexity and degradation severity.
+>
+> Missing landmarks: Coverage should decrease as missingness increases. Spatial error calculated only on observed landmarks may remain approximately unchanged or even decrease, particularly if high-error observations are removed.
+>
+> This would demonstrate why low observed error does not necessarily mean reliable measurement.
+>
+> Motion complexity: I expect some metrics to be more sensitive to timing disturbances in faster or more complex trajectories. However, I do not assume that every metric will respond monotonically.
+>
+> Combined degradation: I expect multiple metrics to reveal different aspects of degradation. A single metric may fail to capture the complete problem.
+>
+> These are hypotheses, not predetermined conclusions. Unexpected and non-monotonic results should be retained and discussed.
+
+### Q3 — Trustworthy and inclusive evaluation
+
+> I accept the proposed definitions with the following clarification.
+>
+> Trustworthy evaluation means that measurements are reproducible, interpretable and transparent about their limitations.
+>
+> An evaluation framework should communicate:
+>
+> * What each metric measures.
+> * What information is missing.
+> * How uncertainty affects interpretation.
+> * When a measurement becomes unreliable or undefined.
+> * Which conclusions are supported by the evidence.
+> * Which conclusions require additional validation.
+>
+> Inclusive evaluation means that the people affected by a technology should have a meaningful role in defining its requirements, evaluation criteria and acceptable use.
+>
+> For signing avatars, this requires participation from Deaf communities and sign language experts.
+>
+> Technical motion metrics should support this process rather than replace linguistic expertise or human evaluation.
+>
+> The current prototype does not establish real-world inclusiveness, fairness, accessibility or linguistic correctness. It investigates technical measurement behaviour and proposes a future participatory validation methodology.
+
+### Decisions on AI recommendations
+
+> R1: Accept. Report spatial error and coverage separately.
+>
+> R2: Accept. Treat dimensionless jerk as a descriptive trajectory property, not an indicator of linguistic quality or naturalness.
+>
+> R3: Accept. Keep statistical analyses exploratory and descriptive.
+>
+> R4: Accept with the expanded definitions above.
+
+### Additional methodological requirements set by the owner (summary)
+
+The owner's reply also set requirements on missingness (random **and**
+structured missingness, plus a constructed example where removing
+high-error landmarks lowers observed error), DTW (explicit local
+distance, constraints, normalisation, missing-data treatment, minimum
+overlap, no zero score without joint observations, no exploitation of
+sparsely observed paths), temporal measurements (separate injected delay,
+estimated lag, warping and runtime; document boundary handling), statistics
+(independent random streams across complexity levels or grouped
+resampling; undefined counts and valid n for every condition), literature
+(proceed without the inaccessible sources; read the smoothness reference
+before finalising jerk, or omit jerk), and authorship. The full wording is
+in the owner's message of 2026-12-15. Its implementation is traced in
+`docs/experiment_protocol.md`.
+
+### Consequence for §3 (decided after reading the smoothness reference)
+
+Balasubramanian et al. (2015), now read in full, define the (log)
+dimensionless jerk for **discrete** movements with defined start and end
+times. They report that DLJ and LDLJ "are very sensitive to measurement
+noise and have poor reliability", and conclude that "the smoothness
+measures cannot be used on an entire rhythmic movement to estimate
+smoothness". SignEval's trajectories are continuous and unsegmented, and
+segmenting them would add complexity the owner asked to avoid. Following
+the owner's instruction, **normalised jerk is omitted** from the metric
+set. This is recorded as a limitation, not hidden.
