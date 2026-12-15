@@ -16,3 +16,7 @@
   because of observed results.
 * At the end of each stage: update `docs/progress.md`, commit, push to the
   working branch, and verify the remote commit hash.
+* The project is complete. Files listed in `results/manifest.json` are
+  frozen: never edit them, and never run `python -m src.experiments --split
+  eval` in the repository (use `scripts/reproduce.py`). Check with
+  `python scripts/verify_frozen.py`.

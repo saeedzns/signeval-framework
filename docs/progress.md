@@ -5,9 +5,8 @@ Read this file and `CLAUDE.md` first.
 
 ## Current status
 
-**Stage B — complete (2026-12-15). Awaiting owner review and approval of
-Stage B before starting Stage C** (dashboard, `human_validation_protocol.md`,
-`responsible_ai.md`, `interview_guide.md`, LICENSE, final README).
+**Project complete (2026-12-15).** Stages A, B and C are done. By owner
+instruction, development has stopped: no further milestones.
 
 ## Stage A — Literature review and research design
 
@@ -91,4 +90,43 @@ See `docs/limitations.md`. The key ones:
 
 ## Stage C — Dashboard, documentation and publication
 
-Not started.
+### Done (2026-12-15)
+
+* The owner approved Stage B and the Stage C decisions (see
+  `owner_contributions.md`).
+* Frozen evaluation preserved: no file listed in `results/manifest.json`
+  was modified. `scripts/verify_frozen.py` → 14/14 OK **before** Stage C.
+  The after-Stage-C result is recorded below.
+* Added `scripts/verify_frozen.py`, `scripts/reproduce.py` (runs in a
+  temporary copy and never writes to `results/`) and
+  `scripts/corrected_figures.py` (writes
+  `results/figures_corrected/fig3_sensitivity_corrected.png`).
+* Added `docs/errata.md` (E1 heatmap presentation, E2 150 + 4,650 pairs,
+  E3 91–99% pooled vs 88–99% per level).
+* Built the dashboard `app.py`: interactive seeds 5000–5099 only; three
+  findings; warnings for low coverage, undefined metrics and DTW
+  artifacts; frozen results with a live hash check. Screenshots are in
+  `docs/img/`.
+* Wrote `human_validation_protocol.md`, `responsible_ai.md`,
+  `interview_guide.md`, LICENSE (MIT) and the final README.
+* `requirements.txt` is unchanged (its hash is in the manifest). Streamlit
+  was already pinned there, so no extra dependency file was needed.
+* Added E501 per-file ignores for `app.py` and `scripts/` in
+  `pyproject.toml` (long explanatory strings).
+
+### Final verification (actual results, 2026-12-15)
+
+* Clean install of `requirements.txt` in a fresh venv: installed versions
+  match the pins exactly.
+* `ruff check .` → "All checks passed!"
+* `pytest -q` → "43 passed" (includes the dashboard AppTest smoke test,
+  dashboard/archive consistency tests, the frozen-hash test and the
+  relative-link test).
+* `python scripts/verify_frozen.py` → "14/14 files verified" **after**
+  Stage C, the same as before.
+* `python scripts/reproduce.py --split dev` → "REPRODUCED" (replications,
+  summary and sensitivity match the archive; run in a temporary copy). The
+  frozen evaluation was **not** re-run, by owner instruction.
+* Dashboard was served with `streamlit run app.py`, and 3 screenshots were
+  captured with Playwright (`docs/img/`).
+* Remote push and CI status: reported in the final Stage C summary.

@@ -24,6 +24,8 @@ All recorded verbatim in `docs/research_design.md` §6.
 | 2026-12-15 | Added methodological requirements: random and structured missingness, a constructed selective-missingness example, explicit DTW validity rules, separation of injected delay / estimated lag / warping / runtime, independent random streams or grouped resampling, reporting valid n and undefined counts, and the rule to omit jerk if the smoothness reference did not justify it. |
 | 2026-12-15 | Decided not to delay implementation to recover the inaccessible DFKI and Springer sources. |
 | 2026-12-15 | Approved Stage A and authorised Stage B. |
+| 2026-12-15 | Approved Stage B. Approved the MIT licence and the omission of normalised jerk. Accepted the degradation severities as synthetic modelling choices and the DTW validity thresholds as pragmatic, unvalidated choices. Ruled out further experiments, metric development, model training, external datasets and real avatars. |
+| 2026-12-15 | Identified the required presentation corrections: a separate corrected sensitivity figure (original kept), the 150 + 4,650 pair breakdown, and the distinction between the pooled (91–99%) and per-level (88–99%) ranges. Specified the requirements for the dashboard, human-validation protocol, Responsible AI document, interview materials and final verification. |
 
 ## 3. AI recommendations reviewed by the owner
 
@@ -53,6 +55,12 @@ recommendation.
   The parameter values (severities, amplitudes, 50% validity thresholds,
   25% DTW band) were **chosen by the AI assistant** within the owner's
   design. They have not yet been reviewed individually by the owner.
+
+* **Stage C:** `app.py` (dashboard), dashboard tests, `scripts/`
+  (hash verification, reproduction check, corrected figure), screenshots,
+  `errata.md`, `human_validation_protocol.md`, `responsible_ai.md`,
+  `interview_guide.md`, the LICENSE file and the final README. All were
+  produced by the AI assistant to the owner's specification.
 
 The owner has not written code or documentation in this repository. Any
 portfolio or CV description must describe the owner's role as specifying,
