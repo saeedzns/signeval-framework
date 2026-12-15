@@ -46,8 +46,13 @@ recommendation.
   (each change approved by the owner through the environment prompt).
   **Literature verification was done by the AI assistant**, not
   independently by the owner.
-* **Stage B:** see `docs/progress.md` (all code, tests, the experiment
-  protocol, the experiment runs and the result write-up).
+* **Stage B:** all code (`src/`), tests, CI workflow, dependency pinning,
+  the frozen experiment protocol (which turns the owner's requirements into
+  concrete severities, thresholds and seeds), the development and
+  evaluation runs, figures, `limitations.md` and the README results text.
+  The parameter values (severities, amplitudes, 50% validity thresholds,
+  25% DTW band) were **chosen by the AI assistant** within the owner's
+  design. They have not yet been reviewed individually by the owner.
 
 The owner has not written code or documentation in this repository. Any
 portfolio or CV description must describe the owner's role as specifying,

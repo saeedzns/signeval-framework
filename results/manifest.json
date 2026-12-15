@@ -1,0 +1,164 @@
+{
+  "split": "eval",
+  "created_utc": "2026-12-15T17:19:44+00:00",
+  "code_commit": "0b23a36973c5bcfd199b6b68486a6653d3c2c0f2",
+  "src_uncommitted_changes": false,
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "plotly": "7.2.0"
+  },
+  "seeds": {
+    "master_entropy": 20261215,
+    "dev": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "eval": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049
+    ],
+    "bootstrap": 20261216,
+    "n_bootstrap": 2000
+  },
+  "complexity_levels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "conditions": {
+    "reference": [
+      0
+    ],
+    "spatial_noise": [
+      0.005,
+      0.01,
+      0.02,
+      0.04
+    ],
+    "hand_missing_random": [
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "hand_missing_block": [
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "face_missing_random": [
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "temporal_jitter": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "playback_delay": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "combined": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "selective_hand_missing": [
+      0.1,
+      0.3,
+      0.6
+    ]
+  },
+  "metric_constants": {
+    "MIN_FRAME_OVERLAP": 0.5,
+    "MIN_VALID_FRAMES": 0.5,
+    "DTW_BAND": 0.25,
+    "MAX_LAG": 20
+  },
+  "input_hashes_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/analysis.py": "56a930a259b7e782cce2b985454bee84cac149e3f83f2fd2af6397c1146a2dc7",
+    "src/degradation.py": "957600b0146ef8414a8156b1a73bba9eda5f09734d268e98792353ca22f95ece",
+    "src/experiments.py": "70e813fe8bd9cdf2be0059ed0e36ac8797e7b77ba351585850931858800657ba",
+    "src/generation.py": "596f6812173f14ee22e5b0b9820465e945431967483a37f58de509be56f22ce6",
+    "src/metrics.py": "bf091c73579630bb9f8cafc4fdf6af85ba70862a83f815df68eb00c412ef0456",
+    "docs/experiment_protocol.md": "fd600986896f7bfb03467a6a4eeb1482bb064d486e9eb05a48440d04ff0bae2f",
+    "requirements.txt": "ca256647e007a4af56cbce77b40395d128be813e0e6da2fe4fdeb2216d82e029"
+  },
+  "output_hashes_sha256": {
+    "results/replications.csv": "a788e37dffa78d3160b3b539f4bd644269500bcde7ab0c453519ff829e819045",
+    "results/summary.csv": "c217d8e67bfc4cbce1315c149c59deab240b2603bc0c94ea9db438cd2f993a55",
+    "results/sensitivity.csv": "219452b6e339e2d577f9f08818a0662a87f1d424bd12480414548b70d6155b47",
+    "results/figures/fig1_alignment_concealment.png": "112956997866f8b2d7527df8ea327e483d7fa4b31b4ed9fab259549e3adb1ecb",
+    "results/figures/fig2_missingness_bias.png": "c0a825d15bd6155b10c1f84302503c6fdb45fbaba2df0eeb233ffaf683ddaddf",
+    "results/figures/fig3_sensitivity.png": "d8d7a0a46ea91ee99fecec8f2ad358b5762aa04445802bb2ebd2893b9ec85692"
+  }
+}
